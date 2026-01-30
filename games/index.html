@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>高中化学STSE模块游戏</title>
+    <link rel="stylesheet" href="../css/global-style.css">
+</head>
+<body>
+    <div id="game-container">
+        <!-- 游戏标题 -->
+        <h1>高中化学STSE模块游戏</h1>
+        
+        <!-- 模式选择界面 -->
+        <div id="mode-selection" class="screen">
+            <h2>选择游戏模式</h2>
+            <button id="single-player-btn">单人闯关</button>
+            <button id="two-player-btn">双人对战</button>
+            <button id="back-to-main-btn" onclick="window.location.href='../main.html'">返回主页面</button>
+        </div>
+        
+        <!-- 游戏主界面 -->
+        <div id="game-screen" class="screen hidden">
+            <!-- 顶部信息栏 -->
+            <div id="top-bar">
+                <div id="timer-panel">
+                    <div id="timer">60</div>
+                </div>
+                <div id="progress-panel">
+                    <div id="player1-progress">玩家1：第0题，共10题</div>
+                    <div id="player2-progress" class="hidden">玩家2：第0题，共10题</div>
+                </div>
+            </div>
+            
+            <!-- 单人模式题目显示区 -->
+            <div id="single-player-area" class="hidden">
+                <div id="question-area">
+                    <h3>题目</h3>
+                    <div id="question-text">加载中...</div>
+                </div>
+                
+                <!-- 选项列表 -->
+                <div id="options-list">
+                    <div id="option-a" class="option-item">A</div>
+                    <div id="option-b" class="option-item">B</div>
+                    <div id="option-c" class="option-item">C</div>
+                    <div id="option-d" class="option-item">D</div>
+                </div>
+                
+                <!-- 游戏状态信息 -->
+                <div id="game-status"></div>
+            </div>
+            
+            <!-- 双人模式答题区 -->
+            <div id="two-player-area" class="hidden">
+                <!-- 左侧玩家1 -->
+                <div class="player-area player1-area">
+                    <h3>玩家1</h3>
+                    <div class="player-score">得分: 0</div>
+                    <div class="question-area">
+                        <div class="question-text">加载中...</div>
+                    </div>
+                    <div class="options-list">
+                        <div class="option-item">A</div>
+                        <div class="option-item">B</div>
+                        <div class="option-item">C</div>
+                        <div class="option-item">D</div>
+                    </div>
+                    <div class="game-status"></div>
+                </div>
+                
+                <!-- 右侧玩家2 -->
+                <div class="player-area player2-area">
+                    <h3>玩家2</h3>
+                    <div class="player-score">得分: 0</div>
+                    <div class="question-area">
+                        <div class="question-text">加载中...</div>
+                    </div>
+                    <div class="options-list">
+                        <div class="option-item">A</div>
+                        <div class="option-item">B</div>
+                        <div class="option-item">C</div>
+                        <div class="option-item">D</div>
+                    </div>
+                    <div class="game-status"></div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- 游戏结束界面 -->
+        <div id="game-over" class="screen hidden">
+            <h2>游戏结束</h2>
+            <div id="final-score"></div>
+            <div id="achievement"></div>
+            <button id="play-again-btn">再玩一次</button>
+            <button id="back-to-menu-btn">返回菜单</button>
+        </div>
+        
+        <!-- 错题解析界面 -->
+        <div id="explanation-modal" class="modal" style="display: none;">
+            <div class="modal-content">
+                <h3>知识点解析</h3>
+                <div id="explanation-text"></div>
+                <button id="close-explanation-btn" onclick="document.getElementById('explanation-modal').style.display = 'none';">关闭</button>
+            </div>
+        </div>
+    </div>
+    
+    <script>
+        // 内联脚本，确保模态框在页面加载时是隐藏的
+        console.log('Inline script loaded');
+        window.addEventListener('load', function() {
+            console.log('Window load event fired');
+            const explanationModal = document.getElementById('explanation-modal');
+            if (explanationModal) {
+                console.log('Setting modal display to none on window load');
+                explanationModal.style.display = 'none';
+            }
+        });
+    </script>
+    
+    <script src="../js/questions.js"></script>
+    <script src="../js/script.js"></script>
+</body>
+</html>

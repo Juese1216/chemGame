@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>高中化学粒子共存PK游戏</title>
+    <link rel="stylesheet" href="../css/global-style.css">
+</head>
+<body>
+    <div id="game-container">
+        <!-- 游戏标题 -->
+        <h1>高中化学粒子共存PK游戏</h1>
+        
+        <!-- 模式选择界面 -->
+        <div id="mode-selection" class="screen">
+            <h2>选择游戏模式</h2>
+            <button id="single-player-btn">单人对战AI</button>
+            <button id="two-player-btn">双人实时PK</button>
+            <button id="back-to-main-btn" onclick="window.location.href='../main.html'">返回主页面</button>
+        </div>
+        
+        <!-- 游戏主界面 -->
+        <div id="game-screen" class="screen hidden">
+            <!-- 顶部信息栏 -->
+            <div id="top-bar">
+                <div id="score-panel">
+                    <div id="player1-score">粒子数: 0</div>
+                    <div id="player2-score">粒子数: 0</div>
+                </div>
+                <div id="timer-panel">
+                    <div id="timer">60</div>
+                </div>
+            </div>
+            
+            <!-- 游戏主区域 -->
+            <div id="game-area">
+                <!-- 顶部公共离子池 -->
+                <div id="ion-pool">
+                    <h3>公共离子池</h3>
+                    <div id="ions-container"></div>
+                </div>
+                
+                <!-- 下方玩家溶液池和信息面板 -->
+                <div id="bottom-area">
+                    <!-- 两侧玩家选择区域 -->
+                    <div id="player-boxes">
+                        <div id="player1-box" class="player-box">
+                            <h4>玩家1</h4>
+                            <div id="player1-ions"></div>
+                        </div>
+                        <div id="player2-box" class="player-box">
+                            <h4>玩家2/AI</h4>
+                            <div id="player2-ions"></div>
+                        </div>
+                    </div>
+                    
+                    <!-- 右侧信息面板 -->
+                    <div id="info-panel">
+                        <h3>游戏信息</h3>
+                        <div id="timer-display">时间: 60秒</div>
+                        <div id="particle-counts">
+                            <div id="player1-count">玩家1: 0</div>
+                            <div id="player2-count">玩家2/AI: 0</div>
+                        </div>
+                        <div id="game-status"></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- 游戏结束界面 -->
+        <div id="game-over" class="screen hidden">
+            <h2>游戏结束</h2>
+            <div id="final-score"></div>
+            <div id="achievement"></div>
+            <div id="analysis"></div>
+            <button id="play-again-btn">再玩一次</button>
+            <button id="back-to-menu-btn">返回菜单</button>
+        </div>
+    </div>
+    
+    <script src="../js/particle-script.js"></script>
+</body>
+</html>

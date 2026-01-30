@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>高中无机化学方程式配平挑战</title>
+    <link rel="stylesheet" href="../css/global-style.css">
+</head>
+<body>
+    <div id="game-container">
+        <!-- 游戏标题 -->
+        <h1>高中无机化学方程式配平挑战</h1>
+        
+        <!-- 模式选择界面 -->
+        <div id="mode-selection" class="screen">
+            <h2>选择游戏模式</h2>
+            <button id="single-player-btn">单人闯关</button>
+            <button id="two-player-btn">双人对战</button>
+            <button id="back-to-main-btn" onclick="window.location.href='../main.html'">返回主页面</button>
+        </div>
+        
+        <!-- 关卡选择界面 -->
+        <div id="level-selection" class="screen hidden">
+            <h2>选择关卡类型</h2>
+            <div class="level-type-grid">
+                <button id="basic-level-btn" class="level-type-btn">基础复分解配平</button>
+                <button id="redox-level-btn" class="level-type-btn">氧化还原配平</button>
+                <button id="ion-level-btn" class="level-type-btn">离子方程式配平</button>
+            </div>
+        </div>
+        
+        <!-- 游戏主界面 -->
+        <div id="game-screen" class="screen hidden">
+            <!-- 顶部信息栏 -->
+            <div id="top-bar">
+                <div id="score-panel">
+                    <div id="player1-score">得分: 0</div>
+                    <div id="player2-score" class="hidden">得分: 0</div>
+                </div>
+                <div id="timer-panel">
+                    <div id="timer">90</div>
+                </div>
+                <div id="level-info">
+                    <div id="current-level-type"></div>
+                    <div id="current-question"></div>
+                </div>
+                <div id="player-info">
+                    <div id="current-player"></div>
+                </div>
+            </div>
+            
+            <!-- 方程式显示区 -->
+            <div id="equation-area">
+                <h3>配平方程式</h3>
+                <div id="equation-display" class="equation-container">
+                    <!-- 方程式将通过JavaScript动态生成 -->
+                </div>
+            </div>
+            
+            <!-- 操作区 -->
+            <div id="operation-area">
+                <!-- 数字拖拽区 -->
+                <div id="drag-numbers">
+                    <h4>拖拽数字</h4>
+                    <div class="number-cards">
+                        <div class="number-card" draggable="true" data-value="1">1</div>
+                        <div class="number-card" draggable="true" data-value="2">2</div>
+                        <div class="number-card" draggable="true" data-value="3">3</div>
+                        <div class="number-card" draggable="true" data-value="4">4</div>
+                        <div class="number-card" draggable="true" data-value="5">5</div>
+                        <div class="number-card" draggable="true" data-value="6">6</div>
+                        <div class="number-card" draggable="true" data-value="7">7</div>
+                        <div class="number-card" draggable="true" data-value="8">8</div>
+                        <div class="number-card" draggable="true" data-value="9">9</div>
+                        <div class="number-card" draggable="true" data-value="10">10</div>
+                    </div>
+                </div>
+                
+                <!-- 输入式操作区 -->
+                <div id="input-method">
+                    <h4>输入方法</h4>
+                    <div class="coefficient-inputs">
+                        <!-- 系数输入框将通过JavaScript动态生成 -->
+                    </div>
+                </div>
+            </div>
+            
+            <!-- 虚拟键盘 -->
+            <div id="virtual-keyboard">
+                <h4>虚拟键盘</h4>
+                <div class="keyboard-row">
+                    <button class="key" data-value="1">1</button>
+                    <button class="key" data-value="2">2</button>
+                    <button class="key" data-value="3">3</button>
+                    <button class="key" data-value="4">4</button>
+                    <button class="key" data-value="5">5</button>
+                    <button class="key" data-value="6">6</button>
+                    <button class="key" data-value="7">7</button>
+                    <button class="key" data-value="8">8</button>
+                </div>
+                <div class="keyboard-row">
+                    <button class="key" data-value="9">9</button>
+                    <button class="key" data-value="10">10</button>
+                    <button class="key" data-value="11">11</button>
+                    <button class="key" data-value="12">12</button>
+                    <button class="key" data-value="13">13</button>
+                    <button class="key" data-value="14">14</button>
+                    <button class="key" data-value="15">15</button>
+                    <button class="key" data-value="16">16</button>
+                </div>
+            </div>
+            
+            <!-- 操作按钮 -->
+            <div id="action-buttons">
+                <button id="submit-btn">提交答案</button>
+                <button id="reset-btn">重置</button>
+                <button id="hint-btn">提示</button>
+            </div>
+            
+            <!-- 游戏状态信息 -->
+            <div id="game-status"></div>
+        </div>
+        
+        <!-- 游戏结束界面 -->
+        <div id="game-over" class="screen hidden">
+            <h2>游戏结束</h2>
+            <div id="final-score"></div>
+            <div id="achievement"></div>
+            <button id="play-again-btn">再玩一次</button>
+            <button id="back-to-menu-btn">返回菜单</button>
+        </div>
+        
+        <!-- 配平方法解析界面 -->
+        <div id="explanation-modal" class="modal hidden">
+            <div class="modal-content">
+                <h3>配平方法解析</h3>
+                <div id="explanation-text"></div>
+                <button id="close-explanation-btn">关闭</button>
+            </div>
+        </div>
+    </div>
+    
+    <script src="../js/balance-equations.js"></script>
+    <script src="../js/balance-script.js"></script>
+</body>
+</html>

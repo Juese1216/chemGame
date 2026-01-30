@@ -1,0 +1,351 @@
+/* 全局样式 */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background-color: #f0f8ff;
+    color: #333;
+    line-height: 1.6;
+}
+
+#game-container {
+    max-width: 1200px;
+    margin: 20px auto;
+    padding: 20px;
+    background-color: white;
+    border-radius: 10px;
+    box-shadow: 0 0 10px rgba(0,0,0,0.1);
+}
+
+/* 标题样式 */
+h1 {
+    text-align: center;
+    color: #2c3e50;
+    margin-bottom: 30px;
+}
+
+h2 {
+    text-align: center;
+    color: #34495e;
+    margin-bottom: 20px;
+}
+
+h3 {
+    color: #34495e;
+    margin-bottom: 15px;
+}
+
+h4 {
+    color: #34495e;
+    margin-bottom: 10px;
+}
+
+/* 屏幕样式 */
+.screen {
+    padding: 20px;
+    text-align: center;
+}
+
+.hidden {
+    display: none;
+}
+
+/* 按钮样式 */
+button {
+    padding: 12px 24px;
+    margin: 10px;
+    border: none;
+    border-radius: 5px;
+    font-size: 16px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+button:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 2px 5px rgba(0,0,0,0.2);
+}
+
+/* 模式选择按钮 */
+#single-player-btn, #two-player-btn {
+    background-color: #3498db;
+    color: white;
+    font-size: 18px;
+    padding: 15px 30px;
+}
+
+#back-to-main-btn {
+    background-color: #95a5a6;
+    color: white;
+}
+
+/* 游戏结束按钮 */
+#play-again-btn, #back-to-menu-btn {
+    background-color: #f39c12;
+    color: white;
+}
+
+/* 顶部信息栏 */
+#top-bar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 30px;
+    padding: 10px;
+    background-color: #ecf0f1;
+    border-radius: 5px;
+}
+
+#score-panel {
+    display: flex;
+    gap: 20px;
+}
+
+#timer {
+    font-size: 24px;
+    font-weight: bold;
+    color: #e74c3c;
+}
+
+/* 游戏主区域 */
+#game-area {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+    min-height: 600px;
+}
+
+/* 顶部公共离子池 */
+#ion-pool {
+    padding: 20px;
+    background-color: #f8f9fa;
+    border-radius: 5px;
+}
+
+#ions-container {
+    display: grid;
+    grid-template-columns: repeat(8, 1fr);
+    gap: 10px;
+    margin-top: 15px;
+}
+
+.ion-item {
+    padding: 12px;
+    background-color: white;
+    border: 1px solid #ddd;
+    border-radius: 5px;
+    cursor: grab;
+    transition: all 0.3s ease;
+    text-align: center;
+    user-select: none;
+}
+
+.ion-item:hover {
+    background-color: #e3f2fd;
+    transform: translateY(-2px);
+    box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+}
+
+.ion-item.selected {
+    background-color: #ffebee;
+    border-color: #e74c3c;
+    cursor: not-allowed;
+}
+
+.ion-item:active {
+    cursor: grabbing;
+}
+
+.ion-symbol {
+    font-size: 18px;
+    font-weight: bold;
+    color: #2c3e50;
+}
+
+.ion-name {
+    font-size: 12px;
+    color: #7f8c8d;
+    margin-top: 3px;
+}
+
+/* 下方玩家溶液池和信息面板 */
+#bottom-area {
+    display: flex;
+    gap: 20px;
+    flex: 1;
+}
+
+/* 两侧玩家选择区域 */
+#player-boxes {
+    flex: 2;
+    display: flex;
+    gap: 20px;
+}
+
+.player-box {
+    flex: 1;
+    padding: 20px;
+    background-color: #f8f9fa;
+    border-radius: 5px;
+    min-height: 400px;
+    transition: all 0.3s ease;
+}
+
+.player-box:hover {
+    background-color: #e8f4f8;
+}
+
+.player-box.drag-over {
+    background-color: #e3f2fd;
+    border: 2px dashed #2196f3;
+}
+
+#player1-ions, #player2-ions {
+    min-height: 300px;
+    background-color: white;
+    border: 1px solid #ddd;
+    border-radius: 5px;
+    padding: 15px;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    align-content: flex-start;
+}
+
+.player-ion {
+    padding: 8px 12px;
+    background-color: #e3f2fd;
+    border: 1px solid #bbdefb;
+    border-radius: 15px;
+    font-size: 14px;
+    display: flex;
+    align-items: center;
+    gap: 5px;
+}
+
+.player-ion .ion-symbol {
+    font-size: 16px;
+}
+
+.player-ion .ion-name {
+    font-size: 10px;
+    margin-top: 0;
+}
+
+/* 右侧信息面板 */
+#info-panel {
+    flex: 0.8;
+    padding: 15px;
+    background-color: #f8f9fa;
+    border-radius: 5px;
+}
+
+#info-panel h3 {
+    font-size: 16px;
+    margin-bottom: 10px;
+}
+
+#timer-display {
+    font-size: 16px;
+    font-weight: bold;
+    margin-bottom: 15px;
+    color: #e74c3c;
+}
+
+#particle-counts {
+    margin-bottom: 20px;
+}
+
+#player1-count, #player2-count {
+    margin-bottom: 10px;
+    font-size: 14px;
+    color: #34495e;
+    font-weight: bold;
+}
+
+#game-status {
+    min-height: 40px;
+    padding: 10px;
+    background-color: white;
+    border: 1px solid #ddd;
+    border-radius: 5px;
+    margin-top: 15px;
+    text-align: center;
+    color: #7f8c8d;
+    font-size: 14px;
+}
+
+#particle-counts {
+    margin-bottom: 25px;
+}
+
+#player1-count, #player2-count {
+    margin-bottom: 15px;
+    font-size: 18px;
+    color: #34495e;
+    font-weight: bold;
+}
+
+#game-status {
+    min-height: 60px;
+    padding: 15px;
+    background-color: white;
+    border: 1px solid #ddd;
+    border-radius: 5px;
+    margin-top: 20px;
+    text-align: center;
+    color: #7f8c8d;
+    font-size: 16px;
+}
+
+/* 游戏结束界面 */
+#final-score {
+    font-size: 24px;
+    font-weight: bold;
+    margin-bottom: 15px;
+    color: #27ae60;
+}
+
+#achievement {
+    font-size: 18px;
+    margin-bottom: 20px;
+    color: #f39c12;
+}
+
+#analysis {
+    margin-bottom: 30px;
+    padding: 20px;
+    background-color: #f8f9fa;
+    border-radius: 5px;
+    text-align: left;
+    max-width: 800px;
+    margin-left: auto;
+    margin-right: auto;
+    line-height: 1.6;
+}
+
+.analysis-section {
+    margin-bottom: 15px;
+}
+
+.analysis-section h5 {
+    color: #34495e;
+    margin-bottom: 10px;
+}
+
+.ion-list {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-bottom: 10px;
+}
+
+.analysis-text {
+    font-size: 14px;
+    color: #555;
+    line-height: 1.5;
+}
